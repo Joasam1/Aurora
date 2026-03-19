@@ -1,0 +1,31 @@
+# Local Mode – PDF corpus + live web search
+mode: local
+description: "Extended mode with local PDF corpus and real-time web retrieval."
+
+agents:
+  - paper_analyzer
+  - knowledge_synthesizer
+  - literature_writer
+  - citation_agent
+  - research_planner
+  - literature_discovery
+  - paper_collector
+  - gap_detector
+  - hypothesis_generator
+  - concept_mapper
+  - variable_extractor
+  - trend_detector
+  - web_search_agent
+
+llm:
+  provider: openai
+  model: gpt-4o-mini
+  fallback: local
+
+retrieval:
+  sources:
+    - local_corpus
+    - web
+  top_k: 15
+
+output_dir: aurora/outputs/local

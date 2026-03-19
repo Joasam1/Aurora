@@ -1,0 +1,45 @@
+# Nexus Mode – Full integration: PDF + Web + Academic/Data APIs
+mode: nexus
+description: "Full-power mode integrating all agents, external APIs, and data sources."
+
+agents:
+  - paper_analyzer
+  - knowledge_synthesizer
+  - literature_writer
+  - citation_agent
+  - research_planner
+  - literature_discovery
+  - paper_collector
+  - gap_detector
+  - hypothesis_generator
+  - concept_mapper
+  - variable_extractor
+  - trend_detector
+  - methodology_advisor
+  - model_advisor
+  - dataset_builder
+  - graph_builder
+  - policy_analyzer
+  - peer_review_simulator
+  - web_search_agent
+  - academic_api_agent
+  - data_api_agent
+  - ontology_builder
+  - reasoning_engine
+  - knowledge_graph_agent
+
+llm:
+  provider: openai
+  model: gpt-4o
+  fallback: local
+
+retrieval:
+  sources:
+    - local_corpus
+    - web
+    - semantic_scholar
+    - crossref
+    - worldbank
+  top_k: 25
+
+output_dir: aurora/outputs/nexus

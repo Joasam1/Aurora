@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Environment
+.env
+.env.*
+!.env.example
+venv/
+.venv/
+env/
+ENV/
+
+# Data & Memory (runtime artefacts – keep .gitkeep placeholders)
+memory/core/*
+memory/local/*
+memory/nexus/*
+memory/embeddings/*
+memory/vector_store/*
+memory/long_term/*
+memory/short_term/*
+memory/metadata/*
+memory/cache/*
+!memory/**/.gitkeep
+
+data/pdfs/*.pdf
+data/web_cache/*
+data/api_data/*
+!data/**/.gitkeep
+
+# Outputs
+outputs/core/*
+outputs/local/*
+outputs/nexus/*
+outputs/literature_reviews/*
+outputs/datasets/*
+outputs/hypotheses/*
+outputs/research_questions/*
+outputs/reports/*
+outputs/logs/*
+!outputs/**/.gitkeep
+
+# IDE / editors
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Notebooks
+.ipynb_checkpoints/
+
+# MyPy / coverage
+.mypy_cache/
+.coverage
+htmlcov/
+.pytest_cache/
