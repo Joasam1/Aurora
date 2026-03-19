@@ -1,6 +1,8 @@
 """Main research dashboard for the Aurora Streamlit application."""
 from __future__ import annotations
 
+import os
+import tempfile
 from typing import Any, Dict, List, Optional
 
 
@@ -75,7 +77,6 @@ def _process_uploads(files: Optional[List[Any]]) -> List[Dict[str, Any]]:
         parser = PDFParser()
         papers = []
         for f in files:
-            import tempfile, os
             with tempfile.NamedTemporaryFile(delete=False, suffix=".pdf") as tmp:
                 tmp.write(f.read())
                 tmp_path = tmp.name

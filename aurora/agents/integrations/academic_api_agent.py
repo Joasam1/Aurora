@@ -2,7 +2,10 @@
 from __future__ import annotations
 
 import logging
+import os
 from typing import Any, Dict, List
+
+import requests
 
 from aurora.agents.base_agent import BaseAgent
 
@@ -50,8 +53,6 @@ class AcademicAPIAgent(BaseAgent):
 
     def _semantic_scholar(self, query: str, max_results: int) -> List[Dict[str, Any]]:
         try:
-            import os, requests
-
             headers = {}
             key = os.getenv("SEMANTIC_SCHOLAR_API_KEY")
             if key:
@@ -88,8 +89,6 @@ class AcademicAPIAgent(BaseAgent):
 
     def _crossref(self, query: str, max_results: int) -> List[Dict[str, Any]]:
         try:
-            import os, requests
-
             params = {"query": query, "rows": min(max_results, 100)}
             email = os.getenv("CROSSREF_EMAIL", "aurora@example.com")
             headers = {"User-Agent": f"Aurora/0.1 (mailto:{email})"}

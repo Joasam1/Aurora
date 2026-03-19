@@ -1,7 +1,9 @@
 """Agent Orchestrator – registers agents and coordinates multi-step workflows."""
 from __future__ import annotations
 
+import copy
 import logging
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Any, Dict, List, Optional
 
 from aurora.agents.base_agent import BaseAgent
@@ -117,9 +119,6 @@ class AgentOrchestrator:
         Returns:
             Merged results dict.
         """
-        from concurrent.futures import ThreadPoolExecutor, as_completed
-        import copy
-
         results: Dict[str, Any] = {}
         futures = {}
 

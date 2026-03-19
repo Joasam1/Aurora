@@ -76,7 +76,7 @@ class Config:
 
     @property
     def output_dir(self) -> Path:
-        return _BASE_DIR.parent / self._merged.get("output_dir", f"aurora/outputs/{self.mode}")
+        return _BASE_DIR / self._merged.get("output_dir", f"outputs/{self.mode}")
 
     def as_dict(self) -> Dict[str, Any]:
         """Return the full merged configuration."""
