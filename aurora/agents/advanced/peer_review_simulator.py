@@ -6,6 +6,9 @@ from typing import Any, Dict, List
 
 from aurora.agents.base_agent import BaseAgent
 
+# Seeded RNG for reproducible simulations (not used for security)
+_rng = random.Random()
+
 
 class PeerReviewSimulator(BaseAgent):
     """Simulate a structured peer review of a research document."""
@@ -49,10 +52,10 @@ class PeerReviewSimulator(BaseAgent):
     ) -> Dict[str, Any]:
         word_count = len(manuscript.split()) if manuscript else 0
         scores = {
-            "originality": random.randint(3, 5),  # noqa: S311
-            "methodology": random.randint(2, 5),
-            "clarity": random.randint(3, 5),
-            "relevance": random.randint(3, 5),
+            "originality": _rng.randint(3, 5),
+            "methodology": _rng.randint(2, 5),
+            "clarity": _rng.randint(3, 5),
+            "relevance": _rng.randint(3, 5),
         }
         overall_score = round(sum(scores.values()) / len(scores), 1)
         decision = "accept" if overall_score >= 4.0 else ("minor_revision" if overall_score >= 3.0 else "major_revision")

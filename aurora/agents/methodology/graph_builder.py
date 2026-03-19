@@ -124,7 +124,7 @@ class GraphBuilder(BaseAgent):
         in_degree: Dict[str, int] = {}
         for e in edges:
             in_degree[e["target"]] = in_degree.get(e["target"], 0) + 1
-        most_cited = max(in_degree, key=in_degree.get) if in_degree else None  # type: ignore[arg-type]
+        most_cited = max(in_degree.items(), key=lambda x: x[1])[0] if in_degree else None
         return {
             "density": len(edges) / max(len(nodes) * (len(nodes) - 1), 1),
             "most_cited_node": most_cited,
