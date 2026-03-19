@@ -1,0 +1,25 @@
+# Core Mode – Minimal configuration (LLM only, no external APIs)
+mode: core
+description: "Lightweight mode using only LLM reasoning and uploaded PDFs."
+
+agents:
+  - paper_analyzer
+  - knowledge_synthesizer
+  - literature_writer
+  - citation_agent
+  - research_planner
+  - gap_detector
+  - hypothesis_generator
+  - concept_mapper
+
+llm:
+  provider: openai
+  model: gpt-4o-mini
+  fallback: local
+
+retrieval:
+  sources:
+    - local_corpus
+  top_k: 8
+
+output_dir: aurora/outputs/core
